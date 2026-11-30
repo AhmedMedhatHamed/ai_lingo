@@ -1,7 +1,10 @@
 import 'dart:ui';
+import 'package:ai_lingo/core/routing/app_routes.dart';
 import 'package:ai_lingo/core/utils/app_colors.dart';
 import 'package:ai_lingo/core/utils/app_images.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -47,13 +50,40 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _startSplash() async {
-    await _controller.forward().orCancel;
+    try {
+      await _controller.forward().orCancel;
+    } on TickerCanceled {
+      return;
+    }
 
     await Future.delayed(const Duration(milliseconds: 500));
 
     if (!mounted) return;
 
-    Navigator.of(context).pushReplacementNamed('onboardingScreen');
+    final route = await _getInitialRoute();
+
+    if (!mounted) return;
+
+    Navigator.of(context).pushReplacementNamed(route);
+  }
+
+  Future<String> _getInitialRoute() async {
+    // 1) اليوزر عامل تسجيل دخول -> الهوم
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null && user.emailVerified) {
+      return AppRoutes.mainNavigation;
+    }
+
+    // 2) مش أول مرة يفتح التطبيق -> تسجيل الدخول
+    final prefs = await SharedPreferences.getInstance();
+    final seenOnboarding = prefs.getBool('seenOnboarding') ?? false;
+
+    if (seenOnboarding) {
+      return AppRoutes.loginScreen;
+    }
+
+    // 3) أول مرة -> الـ onboarding
+    return AppRoutes.onboardingScreen;
   }
 
   @override
