@@ -2,7 +2,6 @@ import 'package:ai_lingo/core/routing/app_routes.dart';
 import 'package:ai_lingo/core/utils/app_colors.dart';
 import 'package:ai_lingo/core/utils/app_strings.dart';
 import 'package:ai_lingo/core/utils/app_styles.dart';
-import 'package:ai_lingo/feature/chat/ai_tutor/screens/ordering_coffee_screen.dart';
 import 'package:ai_lingo/feature/home/cubit/home_cubit.dart';
 import 'package:ai_lingo/feature/home/model/history_model.dart';
 import 'package:ai_lingo/feature/scenarios/model/scenario.dart';

@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 class Scenario {
   final String title;
   final String description;

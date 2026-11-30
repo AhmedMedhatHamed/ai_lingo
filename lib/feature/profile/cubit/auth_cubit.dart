@@ -1,3 +1,4 @@
+import 'package:ai_lingo/core/utils/error_message.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -38,10 +39,11 @@ class AuthCubit extends Cubit<AuthState> {
       if (e.code == 'requires-recent-login') {
         emit(DeleteAccountRequiresReAuthState());
       } else {
-        emit(DeleteAccountFailureState(errorMsg: e.message ?? e.code));
+        emit(DeleteAccountFailureState(errorMsg: authErrorMessage(e.code)));
       }
     } catch (e) {
-      emit(DeleteAccountFailureState(errorMsg: e.toString()));
+      debugPrint('Delete Account Failed: $e');
+      emit(DeleteAccountFailureState(errorMsg: genericErrorMessage));
     }
   }
 
@@ -87,12 +89,13 @@ class AuthCubit extends Cubit<AuthState> {
           message = 'Please login again and try';
           break;
         default:
-          message = e.message ?? 'Something went wrong';
+          message = authErrorMessage(e.code);
       }
 
       emit(ChangePasswordFailure(errorMsg: message));
     } catch (e) {
-      emit(ChangePasswordFailure(errorMsg: e.toString()));
+      debugPrint('Change Password Failed: $e');
+      emit(ChangePasswordFailure(errorMsg: genericErrorMessage));
     }
   }
 
@@ -106,7 +109,8 @@ class AuthCubit extends Cubit<AuthState> {
       emit(ChangeNameSuccess());
     }
     catch(e){
-      emit(ChangeNameFailure(errorMsg: e.toString()));
+      debugPrint('Change Name Failed: $e');
+      emit(ChangeNameFailure(errorMsg: genericErrorMessage));
     }
 
   }

@@ -1,7 +1,5 @@
-import 'package:ai_lingo/core/services/validator.dart';
 import 'package:ai_lingo/core/utils/app_strings.dart';
 import 'package:ai_lingo/core/widgets/custom_button.dart';
-import 'package:ai_lingo/core/widgets/custom_text_field.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

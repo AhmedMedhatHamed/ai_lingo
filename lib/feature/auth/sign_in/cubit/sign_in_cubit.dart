@@ -1,4 +1,5 @@
 import 'package:ai_lingo/core/notifications/notification_service.dart';
+import 'package:ai_lingo/core/utils/error_message.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,9 +33,10 @@ class SignInCubit extends Cubit<SignInState> {
 
       emit(SignInSuccessState());
     } on FirebaseAuthException catch (e) {
-      emit(SignInErrorState(errorMsg: e.message ?? e.code));
+      emit(SignInErrorState(errorMsg: authErrorMessage(e.code)));
     } catch (e) {
-      emit(SignInErrorState(errorMsg: e.toString()));
+      debugPrint('Sign in failed : $e');
+      emit(SignInErrorState(errorMsg: genericErrorMessage));
     }
   }
 }

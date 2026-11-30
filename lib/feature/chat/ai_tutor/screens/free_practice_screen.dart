@@ -113,7 +113,7 @@ class _FreePracticeScreenState extends State<FreePracticeScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Could not reach the AI tutor. Check that the backend is running.',
+            'Could not reach the AI tutor. Please try again in a moment.',
           ),
         ),
       );

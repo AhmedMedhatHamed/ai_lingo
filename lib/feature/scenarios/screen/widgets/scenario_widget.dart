@@ -7,7 +7,6 @@ import 'package:ai_lingo/feature/scenarios/model/scenario.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../chat/ai_tutor/screens/ordering_coffee_screen.dart';
 
 enum Level { beginner, intermediate, advanced }
 

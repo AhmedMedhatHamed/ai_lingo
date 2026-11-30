@@ -1,6 +1,8 @@
+import 'package:ai_lingo/core/utils/error_message.dart';
 import 'package:ai_lingo/feature/scenarios/cubit/scenarios_state.dart';
 import 'package:ai_lingo/feature/scenarios/model/scenario.dart';
 import 'package:ai_lingo/feature/scenarios/repo/scenario_repo.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ScenariosCubit extends Cubit<ScenariosState> {
@@ -20,7 +22,8 @@ class ScenariosCubit extends Cubit<ScenariosState> {
       _scenarios = await scenarioRepository.getScenarios();
       emit(ScenariosSuccessState(scenarios: _scenarios));
     } catch (e) {
-      emit(ScenariosErrorState(message: e.toString()));
+      debugPrint('Loading Scenarios Failed: $e');
+      emit(ScenariosErrorState(message:genericErrorMessage));
     }
   }
 }

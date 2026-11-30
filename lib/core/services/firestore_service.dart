@@ -1,7 +1,6 @@
 ﻿import 'package:ai_lingo/feature/auth/models/user_model.dart';
 import 'package:ai_lingo/feature/home/model/history_model.dart';
 import 'package:ai_lingo/feature/scenarios/model/scenario.dart';
-import 'package:ai_lingo/feature/scenarios/repo/scenario_repo.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class FirestoreService {
