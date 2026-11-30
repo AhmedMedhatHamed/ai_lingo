@@ -10,7 +10,7 @@
   static const String next = 'Next';
   static const String getStarted = 'Get Started';
   static const String signIn = 'Sign In';
-  static const String doNotHaveAnAccount = 'Donâ€™t have an account';
+  static const String doNotHaveAnAccount = "Don't have an account";
   static const String createAccount = 'Create Account';
   static const String signUpDescription =
       'Join AI-Lingo and start speaking today!';
