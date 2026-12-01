@@ -4,7 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   List<Word> sample() => [
-    Word(word: 'Milk', translation: 'حليب', example: 'e1', level: 'Beginner'),
+    Word(
+      word: 'Milk',
+      translation: 'حليب',
+      example: 'e1',
+      level: 'Beginner',
+      status: 'Learning',
+    ),
     Word(
       word: 'Patience',
       translation: 'الصبر',
@@ -12,7 +18,13 @@ void main() {
       level: 'Intermediate',
       status: 'Mastered',
     ),
-    Word(word: 'Help', translation: 'مساعدة', example: 'e3', level: 'Beginner'),
+    Word(
+      word: 'Help',
+      translation: 'مساعدة',
+      example: 'e3',
+      level: 'Beginner',
+      status: 'Learning',
+    ),
   ];
 
   group('filterWords', () {

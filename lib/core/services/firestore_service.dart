@@ -136,6 +136,12 @@ class FirestoreService {
     });
   }
 
+  Future<void> setWordStatus(String uid, String word, String status) async {
+    await firestore.collection('users').doc(uid).update({
+      FieldPath(['wordProgress', word]): status,
+    });
+  }
+
   Future<List<Map<String, dynamic>>> getpopularScenarios(String uid) async {
     final totalScenarios = await getScenarios();
     var user = await getUser(uid);

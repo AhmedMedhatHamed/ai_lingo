@@ -12,6 +12,7 @@ class UserModel {
   final Timestamp? lastActive;
   final List<HistoryModel> history;
   final List<String> savedWords;
+  final Map<String, String> wordProgress;
   final double progressPercentage;
   final int completedConversations;
 
@@ -26,6 +27,7 @@ class UserModel {
     this.lastActive,
     this.history = const [],
     this.savedWords = const [],
+    this.wordProgress = const {},
     this.progressPercentage = 0,
     this.completedConversations = 0,
   });
@@ -42,6 +44,7 @@ class UserModel {
       'lastActive': lastActive,
       'history': history.map((historyModel) => historyModel.toMap()).toList(),
       'savedWords': savedWords,
+      'wordProgress': wordProgress,
       'progressPercentage': progressPercentage,
       'completedConversations': completedConversations,
     };
@@ -61,6 +64,7 @@ class UserModel {
           .map((historyMap) => HistoryModel.fromMap(historyMap))
           .toList(),
       savedWords: List<String>.from(map['savedWords'] ?? []),
+      wordProgress: Map<String, String>.from(map['wordProgress'] ?? {}),
       progressPercentage: map['progressPercentage'],
       completedConversations: map['completedConversations'] ?? 0,
     );

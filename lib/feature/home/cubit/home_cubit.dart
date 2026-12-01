@@ -1,3 +1,4 @@
+import 'package:ai_lingo/feature/auth/models/user_model.dart';
 import 'package:ai_lingo/feature/home/cubit/home_state.dart';
 import 'package:ai_lingo/feature/home/model/history_model.dart';
 import 'package:ai_lingo/feature/home/repo/home_repo.dart';
@@ -37,6 +38,14 @@ class HomeCubit extends Cubit<HomeState> {
 
   Future<void> removeWord(String savedWord) async {
     await homeRepository.removeWord(savedWord);
+  }
+
+  Future<UserModel?> fetchUser() async {
+    return homeRepository.getUser();
+  }
+
+  Future<void> setWordStatus(String word, String status) async {
+    await homeRepository.setWordStatus(word, status);
   }
 
   Future<void> getpopularScenarios() async {

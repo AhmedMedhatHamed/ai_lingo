@@ -50,6 +50,14 @@ class HomeRepository {
     );
   }
 
+  Future<void> setWordStatus(String word, String status) async {
+    await firestoreService.setWordStatus(
+      FirebaseAuth.instance.currentUser!.uid,
+      word,
+      status,
+    );
+  }
+
   Future<List<Scenario>> getpopularScenarios() async {
     final popularScenariosMap = await firestoreService.getpopularScenarios(
       FirebaseAuth.instance.currentUser!.uid,

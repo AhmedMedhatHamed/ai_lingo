@@ -4,6 +4,7 @@ import 'package:ai_lingo/feature/home/cubit/home_cubit.dart';
 import 'package:ai_lingo/feature/vocabulary/data/words_data.dart';
 import 'package:ai_lingo/feature/vocabulary/model/word.dart';
 import 'package:ai_lingo/feature/vocabulary/widgets/empty_vocabulary_widget.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -25,7 +26,52 @@ class _MyVocabularyScreenState extends State<MyVocabularyScreen> {
 
   final List<Word> _words = initialWords();
 
-  final List<String> _filters = ['All', 'Learning', 'Mastered'];
+  final List<String> _filters = ['All', 'New', 'Learning', 'Mastered'];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProgress();
+  }
+
+  /// Loads bookmarks and word statuses saved for this user.
+  Future<void> _loadProgress() async {
+    try {
+      final user = await context.read<HomeCubit>().fetchUser();
+      if (user == null || !mounted) return;
+      setState(() {
+        applyProgress(
+          _words,
+          savedWords: user.savedWords,
+          progress: user.wordProgress,
+        );
+      });
+    } catch (e) {
+      debugPrint('Loading vocabulary progress failed: $e');
+    }
+  }
+
+  /// Updates the status on screen first, then saves it.
+  /// If saving fails, the old status comes back and the user is told.
+  Future<void> _setStatus(Word item, {required bool known}) async {
+    final oldStatus = item.status;
+    final newStatus = nextStatus(known: known);
+    if (oldStatus == newStatus) return;
+    setState(() => item.status = newStatus);
+    try {
+      await context.read<HomeCubit>().setWordStatus(
+        item.word,
+        statusToStored(newStatus),
+      );
+    } catch (e) {
+      debugPrint('Saving word status failed: $e');
+      if (!mounted) return;
+      setState(() => item.status = oldStatus);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not save. Please try again.')),
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -221,6 +267,8 @@ class _MyVocabularyScreenState extends State<MyVocabularyScreen> {
                         example: item.example,
                         status: item.status,
                         saved: item.saved,
+                        onKnow: () => _setStatus(item, known: true),
+                        onStillLearning: () => _setStatus(item, known: false),
                         onSpeak: () async {
                           final ok = await _tts.speak(item.word);
                           if (!ok && mounted) {
@@ -268,6 +316,8 @@ class _VocabularyCard extends StatelessWidget {
     required this.status,
     required this.saved,
     required this.onSpeak,
+    required this.onKnow,
+    required this.onStillLearning,
     required this.onBookmark,
   });
 
@@ -277,6 +327,8 @@ class _VocabularyCard extends StatelessWidget {
   final String status;
   final bool saved;
   final VoidCallback onSpeak;
+  final VoidCallback onKnow;
+  final VoidCallback onStillLearning;
   final VoidCallback onBookmark;
 
   @override
@@ -376,6 +428,31 @@ class _VocabularyCard extends StatelessWidget {
                         : const Color(0xFFB45309),
                   ),
                 ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: status == 'Learning' ? null : onStillLearning,
+                child: const Text(
+                  'Still learning',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ),
+              TextButton(
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: mastered ? null : onKnow,
+                child: const Text('I know it', style: TextStyle(fontSize: 12)),
               ),
             ],
           ),
