@@ -16,6 +16,7 @@ import 'package:ai_lingo/feature/home/repo/home_repo.dart';
 import 'package:ai_lingo/feature/home/screen/screen/conversation_history_screen.dart';
 import 'package:ai_lingo/feature/home/screen/screen/progress_screen.dart';
 import 'package:ai_lingo/feature/profile/cubit/auth_cubit.dart';
+import 'package:ai_lingo/feature/profile/screen/help_support_screen.dart';
 import 'package:ai_lingo/feature/profile/screen/verify_account.dart';
 import 'package:ai_lingo/feature/scenarios/cubit/scenarios_cubit.dart';
 import 'package:ai_lingo/feature/scenarios/model/scenario.dart';
@@ -73,6 +74,9 @@ class AppRouter {
 
       case AppRoutes.newPasswordScreen:
         return MaterialPageRoute(builder: (_) => NewPasswordScreen());
+
+      case AppRoutes.helpSupportScreen:
+        return MaterialPageRoute(builder: (_) => HelpSupportScreen());
 
       case AppRoutes.profileSetupScreen:
         return MaterialPageRoute(builder: (_) => const ProfileSetupScreen());

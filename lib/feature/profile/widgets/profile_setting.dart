@@ -173,6 +173,7 @@ class _ProfileSettingState extends State<ProfileSetting> {
           text: 'Help & Support',
           trailing: Icon(Icons.arrow_forward_ios),
           onTap: () {
+            Navigator.pushNamed(context, AppRoutes.helpSupportScreen);
           },
         ),
         CustomListTile(

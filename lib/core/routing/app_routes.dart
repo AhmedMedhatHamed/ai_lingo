@@ -16,4 +16,5 @@ class AppRoutes {
   static const String progressScreen = 'progressScreen';
   static const String verifyAccount = 'verifyAccount';
   static const String chatScreen = 'chatScreen';
+  static const String helpSupportScreen = 'helpSupportScreen';
 }
