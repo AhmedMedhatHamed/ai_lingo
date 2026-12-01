@@ -105,7 +105,9 @@ class _FreePracticeScreenState extends State<FreePracticeScreen> {
 
       if (sentMessages == 5) {
         await context.read<HomeCubit>().completeConversation();
+        // ignore: use_build_context_synchronously
         await context.read<HomeCubit>().updateCompletedConversations();
+        // ignore: use_build_context_synchronously
         await context.read<HomeCubit>().upgradeLevel();
       }
     } catch (error) {
@@ -216,12 +218,6 @@ class _FreePracticeScreenState extends State<FreePracticeScreen> {
             ],
           ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.more_vert, color: Color(0xFF334155)),
-          ),
-        ],
       ),
       body: SafeArea(
         child: Column(
