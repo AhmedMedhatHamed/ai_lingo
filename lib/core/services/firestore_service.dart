@@ -280,4 +280,47 @@ class FirestoreService {
       }
     }
   }
+
+  Future<void> updateCompletedScenarios(String uid) async {
+    final userRef = firestore.collection('users').doc(uid);
+
+    final user = await userRef.get();
+
+    if (!user.exists || user.data() == null) return;
+
+    final List<Map<String, dynamic>> history = [];
+
+    for (var historyItem in user.data()!['history']) {
+      history.add(historyItem as Map<String, dynamic>);
+    }
+
+    final allScenarios = (await getScenarios()).docs
+        .map((doc) => doc.data())
+        .toList();
+
+    List<Map<String, dynamic>> uLevelCompletedScenariosInhistory = [];
+
+    final allUserLevelScenarios = allScenarios
+        .where(
+          (scenario) =>
+              scenario['level'].toLowerCase() ==
+              user.data()!['level'].toLowerCase(),
+        )
+        .toList();
+
+    for (var scenario in allUserLevelScenarios) {
+      for (var historyItem in history) {
+        if (historyItem['isCompleted'] &&
+            scenario['title'].toLowerCase() ==
+                historyItem['title'].toLowerCase() &&
+            !uLevelCompletedScenariosInhistory.contains(scenario)) {
+          uLevelCompletedScenariosInhistory.add(scenario);
+        }
+      }
+    }
+
+    await userRef.update({
+      'completedScenarios': uLevelCompletedScenariosInhistory.length,
+    });
+  }
 }

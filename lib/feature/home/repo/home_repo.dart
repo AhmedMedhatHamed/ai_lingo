@@ -90,4 +90,10 @@ class HomeRepository {
   Future<void> upgradeLevel() async {
     await firestoreService.upgradeLevel(FirebaseAuth.instance.currentUser!.uid);
   }
+
+  Future<void> updateCompletedScenarios() async {
+    await firestoreService.updateCompletedScenarios(
+      FirebaseAuth.instance.currentUser!.uid,
+    );
+  }
 }

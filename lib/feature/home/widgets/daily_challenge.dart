@@ -35,9 +35,23 @@ class DailyChallenge extends StatelessWidget {
           AppStrings.practice5mins,
           style: AppStyles.almarai400Size24.copyWith(fontSize: 16),
         ),
-        onTap: () {
-          context.read<HomeCubit>().updateStreak();
-          Navigator.pushNamed(context, AppRoutes.chatScreen);
+        onTap: () async {
+          final start = DateTime.now();
+          await Navigator.pushNamed(
+            context,
+            AppRoutes.chatScreen,
+            arguments: true,
+          );
+
+          if (!context.mounted) return;
+
+          final end = DateTime.now();
+
+          final difference = end.difference(start).inMinutes;
+
+          if (difference >= 5) {
+            await context.read<HomeCubit>().updateStreak();
+          }
         },
       ),
     );

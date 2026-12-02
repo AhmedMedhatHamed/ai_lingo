@@ -7,8 +7,9 @@ import 'package:ai_lingo/feature/chat/ai_tutor/screens/free_practice_screen.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ChatScreen extends StatefulWidget {
-  const ChatScreen({super.key, this.scenario});
+  const ChatScreen({super.key, this.scenario, this.isDailyChallenge = false});
   final Scenario? scenario;
+  final bool isDailyChallenge;
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -32,6 +33,9 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return FreePracticeScreen(scenario: widget.scenario);
+    return FreePracticeScreen(
+      scenario: widget.scenario,
+      isDailyChallenge: widget.isDailyChallenge,
+    );
   }
 }

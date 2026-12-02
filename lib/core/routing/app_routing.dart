@@ -172,9 +172,10 @@ class AppRouter {
         );
 
       case AppRoutes.chatScreen:
-        final scenario = settings.arguments != null
-            ? settings.arguments as Scenario
-            : null;
+        final args = settings.arguments;
+        final scenario = args is Scenario ? args : null;
+        final isDailyChallenge = args is bool ? args : false;
+
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (context) => HomeCubit(
@@ -182,7 +183,10 @@ class AppRouter {
                 firestoreService: FirestoreService(),
               ),
             ),
-            child: ChatScreen(scenario: scenario),
+            child: ChatScreen(
+              scenario: scenario,
+              isDailyChallenge: isDailyChallenge,
+            ),
           ),
         );
     }

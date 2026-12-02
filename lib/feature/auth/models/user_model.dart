@@ -15,6 +15,7 @@ class UserModel {
   final Map<String, String> wordProgress;
   final double progressPercentage;
   final int completedConversations;
+  final int completedScenarios;
 
   UserModel({
     required this.uid,
@@ -30,6 +31,7 @@ class UserModel {
     this.wordProgress = const {},
     this.progressPercentage = 0,
     this.completedConversations = 0,
+    this.completedScenarios = 0,
   });
 
   Map<String, dynamic> toMap() {
@@ -47,6 +49,7 @@ class UserModel {
       'wordProgress': wordProgress,
       'progressPercentage': progressPercentage,
       'completedConversations': completedConversations,
+      'completedScenarios': completedScenarios,
     };
   }
 
@@ -65,8 +68,9 @@ class UserModel {
           .toList(),
       savedWords: List<String>.from(map['savedWords'] ?? []),
       wordProgress: Map<String, String>.from(map['wordProgress'] ?? {}),
-      progressPercentage: map['progressPercentage'],
+      progressPercentage: map['progressPercentage'] ?? 0.0,
       completedConversations: map['completedConversations'] ?? 0,
+      completedScenarios: map['completedScenarios'] ?? 0,
     );
   }
 }

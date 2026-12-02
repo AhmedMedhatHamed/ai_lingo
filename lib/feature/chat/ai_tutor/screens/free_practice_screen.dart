@@ -7,8 +7,13 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class FreePracticeScreen extends StatefulWidget {
-  const FreePracticeScreen({super.key, this.scenario});
+  const FreePracticeScreen({
+    super.key,
+    this.scenario,
+    this.isDailyChallenge = false,
+  });
   final Scenario? scenario;
+  final bool isDailyChallenge;
 
   @override
   State<FreePracticeScreen> createState() => _FreePracticeScreenState();
@@ -108,6 +113,8 @@ class _FreePracticeScreenState extends State<FreePracticeScreen> {
         // ignore: use_build_context_synchronously
         await context.read<HomeCubit>().updateCompletedConversations();
         // ignore: use_build_context_synchronously
+        await context.read<HomeCubit>().updateCompletedScenarios();
+        // ignore: use_build_context_synchronously
         await context.read<HomeCubit>().upgradeLevel();
       }
     } catch (error) {
@@ -168,7 +175,7 @@ class _FreePracticeScreenState extends State<FreePracticeScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 15.0),
           child: Row(
             children: [
-              if (widget.scenario != null)
+              if (widget.scenario != null || widget.isDailyChallenge)
                 IconButton(
                   onPressed: () {
                     Navigator.pop(context);

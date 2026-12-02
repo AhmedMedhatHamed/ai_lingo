@@ -73,4 +73,8 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> upgradeLevel() async {
     await homeRepository.upgradeLevel();
   }
+
+  Future<void> updateCompletedScenarios() async {
+    await homeRepository.updateCompletedScenarios();
+  }
 }

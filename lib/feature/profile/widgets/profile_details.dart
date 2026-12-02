@@ -75,7 +75,7 @@ class _ProfileDetailsState extends State<ProfileDetails> {
                     const SizedBox(width: 8.0),
                     const VerticalDivider(color: Colors.white),
                     Text(
-                      '${user?.completedConversations ?? 0} (Scenarios\n Completed'
+                      '${user?.completedScenarios ?? 0} (Scenarios\n Completed'
                       ')',
                       style: AppStyles.cairo400Size24.copyWith(
                         fontSize: 16.0,
