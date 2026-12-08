@@ -1,6 +1,8 @@
 # AI-Lingo
 
 AI-Lingo is a Flutter app that helps users improve their English through AI conversations, practice scenarios, vocabulary building, and progress tracking.
+![AI-Lingo project poster](assets/images/ai-lingo-depi-poster.jpg)
+
 
 ## Features
 
